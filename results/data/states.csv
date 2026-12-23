@@ -1,0 +1,4 @@
+seed,matched_epochs,matched_rng_starts,matched_final_cuda_rng,common_init,parameters_total,M_D_parameters_different,bn_buffers_total,M_D_bn_running_different,G_D_shared_state_tensors,G_D_shared_state_mismatches,G0_D_max_logit_abs_delta,validation_count,M_correct,G_correct,D_correct,D_val_loss
+42,200,200,True,fd9852ff324292c67a87feffd8cb92488a14f87f3f879c6f7df2f1a05c6c3182,94,94,32,32,142,0,0,5000,4644,4624,4614,0.7088637355804444
+43,200,200,True,5b3b04d9970326b1e8f08db4e46ca2d2694bb904c6b2e22b6f8cdf833df457b6,94,94,32,32,142,0,0,5000,4622,4610,4609,0.7124618690490723
+44,200,200,True,b7c7d8673f22c031d67b5dd29f65bb0e2b31e88eb958509887afef634dc9a88a,94,94,32,32,142,0,0,5000,4632,4631,4625,0.7032653421401978

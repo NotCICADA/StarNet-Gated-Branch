@@ -1,0 +1,18 @@
+StarNet Gated Branch
+Deep learning course project, Beijing Jiaotong University
+
+Based on the architecture described by Xu Ma et al., Rewrite the Stars,
+CVPR 2024. Upstream implementation (Apache License 2.0):
+https://github.com/ma-xu/Rewrite-the-Stars
+https://github.com/ma-xu/Rewrite-the-Stars/blob/main/imagenet/starnet.py
+
+The course implementation adapts the stem, stage strides, widths, depths and
+classifier for small images. Project extensions include a third projection,
+bounded modulation, a width control, shared initialization, branch removal,
+BN controls, stability diagnostics and CPU evaluation. This release reorganizes
+the training and evaluation scripts and replaces machine-specific paths.
+
+CIFAR-10 and CIFAR-100 are from Alex Krizhevsky, Vinod Nair and Geoffrey Hinton.
+https://www.cs.toronto.edu/~kriz/cifar.html
+Original image archives, paper PDFs, and pretrained weights are not distributed.
+Third-party dependencies and datasets retain their respective terms.

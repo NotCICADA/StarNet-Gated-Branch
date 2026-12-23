@@ -1,0 +1,4 @@
+seed,M,G,D,P,M_pct,G_pct,D_pct,P_pct,P_M_pp,P_D_pp,P_G_pp,G_D_pp,D_M_pp,extra_correct_P_M,extra_correct_P_D,P0_P_max_logit_diff,G_D_match_PC3,P_double_sha256
+42,4644,4624,4614,4621,92.88,92.48,92.28,92.42,-0.46,0.14,-0.06,0.2,-0.6,-23,7,0.0,True,4fb54b1786919868b478d874fc1ac4236ceec6dff94e501d2f4d2bbf42a59cb1
+43,4622,4610,4609,4614,92.44,92.2,92.18,92.28,-0.16,0.1,0.08,0.02,-0.26,-8,5,0.0,True,b7f86a5cb3400d1ae0fecde2c88bdd8ca8534e627f13fc9a5cbe7ea30e009f78
+44,4632,4631,4625,4613,92.64,92.62,92.5,92.26,-0.38,-0.24,-0.36,0.12,-0.14,-19,-12,0.0,True,1b359b2bf9f5614f7d1aa6eea4a3f752a185cf190a4c82143ee501440130f85c
