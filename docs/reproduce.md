@@ -1,5 +1,7 @@
 # Reproduce the StarNet study · 复跑指南
 
+[Course edition · 汇报数据与可学习门控](course.md)
+
 Run the commands from the repository root. Use a fresh output directory for every run. The archived [CSV files](../results/README.md) stay separate from local reruns. Paths use forward slashes and work in PowerShell. Do not use Python's `-O` flag because some checks rely on assertions.
 
 ## 1. Audit without a GPU · 离线核验

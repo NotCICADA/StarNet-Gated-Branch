@@ -2,7 +2,7 @@
 import torch
 from . import starnet as model, gated_triple as r3_model
 def common(g):
-    return {k:v for k,v in g.state_dict().items() if '.branch3.' not in k}
+    return {k:v for k,v in g.state_dict().items() if '.branch3.' not in k and not k.endswith('.theta')}
 
 def init(seed):
     # Recreate legacy M, use that exact initialization for every shared tensor in G.

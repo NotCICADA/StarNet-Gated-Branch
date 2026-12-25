@@ -1,5 +1,7 @@
 # StarNet Gated Branch
 
+**Course edition** · [Evidence map and commands](docs/course.md) · Run `python -m evaluation.talk` offline. Slide 8 uses the original initialization. The table below uses matched initial weights. Learned strengths are a separate single-seed follow-up.
+
 [中文说明](README_CN.md) · [Reproduction guide](docs/reproduce.md) · [Evidence index](results/README.md) · [Original paper](https://arxiv.org/abs/2403.19967)
 
 **Can a third branch help during training if we remove it at inference?** This course project at Beijing Jiaotong University studies that question on CIFAR-10 and CIFAR-100. It builds on [Rewrite the Stars](https://github.com/ma-xu/Rewrite-the-Stars) (Ma et al., CVPR 2024). We adapt the architecture to 32×32 inputs. All numbers below come from our validation splits.

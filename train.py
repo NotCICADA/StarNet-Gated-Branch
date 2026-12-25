@@ -29,7 +29,7 @@ def main():
     bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
     if not a.smoke and (not bf16 or torch.cuda.get_device_capability(device)[0] < 8):
         p.error("Formal runs require native CUDA BF16. For small CPU checks use --smoke.")
-    matched = a.matched or a.classes == 100 or a.arm in ("Z", "P")
+    matched = a.matched or a.classes == 100 or a.arm in ("Z", "P", "L")
     net = build(a.arm, a.seed, a.classes, matched).to(device, memory_format=torch.channels_last)
     tr, val = sets(a.classes, a.data, device, a.download, a.smoke)
     opt = torch.optim.SGD(net.parameters(), lr=.1, momentum=.9, weight_decay=.0005)
@@ -57,7 +57,7 @@ def main():
 
     for e in range(1, cfg["epochs"]+1):
         start = time.monotonic()
-        alpha = .5
+        alpha = None if a.arm == "L" else .5
         if a.arm == "P":
             alpha = min(.5, max(0., (180-e)/160.))
             for b in gated_triple.blocks(net):
@@ -71,10 +71,13 @@ def main():
         row["rng_start"] = hashlib.sha256(rng.cpu().numpy().tobytes()).hexdigest()
         try:
             row["train"] = epoch(net, tr, 128, loss, bf16, opt)
+            if a.arm == "L":
+                alpha = [b.strength().detach().item() for b in gated_triple.blocks(net)]
+                row["alpha"] = alpha
             if capture:
                 save(f"preval{e}")
             row["validation"] = epoch(net, val, 128, loss, bf16)
-            if a.arm in ("G","P","Z") and (e == cfg["epochs"] or e in (10,25,50,75,100,125,150,175)):
+            if a.arm in ("G","P","Z","L") and (e == cfg["epochs"] or e in (10,25,50,75,100,125,150,175)):
                 d = prune(net).to(memory_format=torch.channels_last)
                 row["deleted"] = epoch(d, val, 128, loss, bf16)
         except Exception as err:

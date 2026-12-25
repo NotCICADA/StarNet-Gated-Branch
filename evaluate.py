@@ -63,7 +63,7 @@ def main():
     parser.add_argument("checkpoint")
     parser.add_argument("--data", default="data")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    parser.add_argument("--variant", choices=["full","D","early","late"], default="full")
+    parser.add_argument("--variant", choices=["full","D","early","late", *(f"no_{i}" for i in range(1,6))], default="full")
     parser.add_argument("--bn", choices=["native","raw","2026","2027","2028","2029","new3"], default="native")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()

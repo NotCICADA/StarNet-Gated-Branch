@@ -6,7 +6,7 @@ import torch
 from . import starnet, paired, gated_triple, wide_multiply, s4, cifar100
 
 BASE = dict(M="multiply", S="add", A="triple", B="eca", AB="triple_eca", R="resnet18")
-ARMS = (*BASE, "G", "W", "P", "Z", *s4.ARMS)
+ARMS = (*BASE, "G", "W", "P", "Z", "L", *s4.ARMS)
 
 
 def build(arm, seed, classes=10, matched=False):
@@ -16,8 +16,11 @@ def build(arm, seed, classes=10, matched=False):
         return cifar100.build(arm, seed)
     if classes != 10 or arm not in ARMS:
         raise ValueError((classes, arm))
-    if matched and arm not in ("M", "G", "P", "Z"):
-        raise ValueError("Use --matched only for CIFAR-10 M/G or its P/Z controls.")
+    if matched and arm not in ("M", "G", "P", "Z", "L"):
+        raise ValueError("Use --matched only for CIFAR-10 M/G or its P/Z/L controls.")
+    if arm == "L":
+        from .learnable import convert
+        return convert(paired.init(seed)[1])
     torch.manual_seed(seed)
     if arm in ("P", "Z") or (arm == "G" and matched):
         _, net = paired.init(seed)
@@ -65,5 +68,8 @@ def load(path, device="cpu", variant="full"):
         for b in gated_triple.blocks(net):
             b.alpha = cp["alpha"]
     if variant != "full":
-        net = prune(net, {"D": (), "early": (1, 2), "late": (3, 4, 5)}[variant])
+        keep = {"D": (), "early": (1, 2), "late": (3, 4, 5)}
+        keep.update({f"no_{i}": tuple(j for j in range(1, 6) if j != i)
+                     for i in range(1, 6)})
+        net = prune(net, keep[variant])
     return net.eval().to(device, memory_format=torch.channels_last), cp

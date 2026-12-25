@@ -1,5 +1,7 @@
 # StarNet 有界门控与第三分支删除实验
 
+**课程提交版** · [讲稿与论文章节对应的复跑命令](docs/course.md) · 运行 `python -m evaluation.talk` 可离线复核。汇报第 8 页使用初期独立初始化数据，下方主表为公共初值对齐实验。可学习门控另列为单种子补充。
+
 [English](README.md) · [完整复跑命令](docs/reproduce.md) · [实验记录索引](results/README.md) · [StarNet 原论文](https://arxiv.org/abs/2403.19967)
 
 北京交通大学深度学习课程项目。我们参考 Ma 等人在 CVPR 2024 发表的 *Rewrite the Stars* 和[作者实现](https://github.com/ma-xu/Rewrite-the-Stars)，将星运算适配到 32×32 小图，研究**训练时多用一条分支，推理时删掉，能否留下精度收益**。下文均为本组验证集结果。

@@ -1,0 +1,90 @@
+{
+  "post_hoc": true,
+  "validation": 5000,
+  "seed": 42,
+  "epoch": 200,
+  "method": "physically remove selected branches, matched BN; FP32 TF32 off",
+  "counts": {
+    "L": {
+      "removed": [],
+      "parameters": 2127695,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4630,
+      "fp32_correct": 4635,
+      "fp32_pct": 92.7,
+      "between_precision_flips": 16
+    },
+    "no_1": {
+      "removed": [
+        1
+      ],
+      "parameters": 2123470,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4072,
+      "fp32_correct": 4062,
+      "fp32_pct": 81.24,
+      "between_precision_flips": 41
+    },
+    "no_5": {
+      "removed": [
+        5
+      ],
+      "parameters": 1864526,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4544,
+      "fp32_correct": 4551,
+      "fp32_pct": 91.02,
+      "between_precision_flips": 18
+    },
+    "LD": {
+      "removed": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "parameters": 1711562,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4070,
+      "fp32_correct": 4060,
+      "fp32_pct": 81.2,
+      "between_precision_flips": 44
+    },
+    "no_2": {
+      "removed": [
+        2
+      ],
+      "parameters": 2111054,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4631,
+      "fp32_correct": 4635,
+      "fp32_pct": 92.7,
+      "between_precision_flips": 11
+    },
+    "no_3": {
+      "removed": [
+        3
+      ],
+      "parameters": 2061646,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4631,
+      "fp32_correct": 4636,
+      "fp32_pct": 92.72,
+      "between_precision_flips": 17
+    },
+    "no_4": {
+      "removed": [
+        4
+      ],
+      "parameters": 2061646,
+      "exact_bf16_logits": true,
+      "bf16_correct": 4629,
+      "fp32_correct": 4630,
+      "fp32_pct": 92.6,
+      "between_precision_flips": 14
+    }
+  },
+  "source": "5e94b3d37820a571df8f136611738247c0e0d3462fbba0551af39a71f7b5404e",
+  "checkpoint": "091190914d8a7bb93242673f786023684861ac5c2849b9e7bf6485d4187abd8d"
+}

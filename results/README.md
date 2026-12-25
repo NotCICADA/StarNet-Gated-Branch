@@ -20,3 +20,7 @@ The CSVs are snapshots of validation experiments. No sample from the official te
 The stage and CPU comparisons use FP32 deployment weights. Never combine their predictions with the BF16 epoch-200 paired table. Timing is hardware and session specific. The Intel experiment rotated additional models. The portable timing script implements the three-model rotation from the other device.
 
 Plot programs read this directory and write to the ignored `figures/` subdirectory. The optional image example is rebuilt from the official CIFAR-10 archive.
+
+## Presentation and learned strengths
+
+The [course guide](../docs/course.md) maps each table and figure to its files. Under `talk/`, `independent.csv` contains the original CIFAR-10 counts and contrasts. `original_by_id.csv` contains the argmax predictions from the archived BF16 G and D score arrays. `matched_by_id.csv` separately stores matched M, G and D labels. Each covers the same 5,000 images at each of three seeds. The remaining files concern matched seed 42 with learned strengths. Use `python -m evaluation.talk` to verify counts, label switches, final strengths and the BF16 cross-check against the stored precision comparison.
